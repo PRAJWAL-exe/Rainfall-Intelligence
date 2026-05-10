@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rain-deep: #0a3d6b;
+  --rain-mid: #1565c0;
+  --rain-light: #42a5f5;
+  --rain-pale: #bbdefb;
+  --gold: #f59e0b;
+  --emerald: #10b981;
+  --coral: #ef4444;
+  --bg: #0d1117;
+  --card: #161b22;
+  --card2: #1c2330;
+  --border: rgba(255,255,255,0.08);
+  --text: #e6edf3;
+  --muted: #7d8590;
+  --accent: #58a6ff;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── LANDING ── */
+#landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#landing::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(21,101,192,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#landing::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.landing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(88,166,255,0.1);
+  border: 1px solid rgba(88,166,255,0.25);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.landing-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  max-width: 700px;
+}
+
+.landing-title span {
+  background: linear-gradient(135deg, #42a5f5, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 500px;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 60px 16px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: rgba(88,166,255,0.5);
+  box-shadow: 0 0 0 3px rgba(88,166,255,0.08);
+}
+
+.search-input::placeholder { color: var(--muted); }
+
+.search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  border: none;
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.search-btn:hover { transform: translateY(-50%) scale(1.05); }
+.search-btn svg { width: 18px; height: 18px; color: white; }
+
+.month-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.5rem;
+  max-width: 520px;
+}
+
+.month-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.month-chip:hover, .month-chip.active {
+  background: rgba(88,166,255,0.12);
+  border-color: rgba(88,166,255,0.4);
+  color: var(--accent);
+}
+
+.quick-cities {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.city-pill {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.city-pill:hover {
+  border-color: rgba(16,185,129,0.4);
+  color: var(--emerald);
+  background: rgba(16,185,129,0.08);
+}
+
+/* ── DASHBOARD ── */
+#dashboard { display: none; padding: 0; }
+
+.dash-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dash-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-city-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(88,166,255,0.1);
+  border: 1px solid rgba(88,166,255,0.2);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.back-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+.dash-body {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+@media (max-width: 640px) {
+  .dash-body { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-full { grid-column: 1 / -1; }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-title i { font-size: 14px; color: var(--accent); }
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.stat-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* India SVG map */
+#map-container {
+  width: 100%;
+  position: relative;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #e3f2fd, #1565c0, #01579b, #002171);
+}
+
+/* Chart containers */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* Recommendations */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.rec-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rec-card:hover {
+  border-color: rgba(16,185,129,0.4);
+  background: rgba(16,185,129,0.05);
+  transform: translateY(-1px);
+}
+
+.rec-icon {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.rec-name {
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.rec-type {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.rec-badge {
+  display: inline-block;
+  background: rgba(16,185,129,0.15);
+  color: var(--emerald);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 30px;
+  border: 1px solid rgba(16,185,129,0.25);
+}
+
+/* Loading overlay */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,17,23,0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  gap: 16px;
+}
+
+.loader-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+  font-size: 14px;
+  color: var(--muted);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+.month-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.mtab {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mtab.active {
+  background: rgba(21,101,192,0.2);
+  border-color: rgba(21,101,192,0.5);
+  color: #90caf9;
+}
+
+.rainfall-bar-wrap { width: 100%; }
+</style>
+
+<!-- Tabler Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+
+
+
+<!-- Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+.custom-tooltip {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.leaflet-container { font-family: 'DM Sans', sans-serif; background: #0d1117; }
+/* Override leaflet tooltip defaults */
+.leaflet-tooltip.custom-tooltip {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+.leaflet-tooltip-top.custom-tooltip::before {
+  border-top-color: var(--card);
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOADING ── -->
+<div id="loading-overlay">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Fetching rainfall analytics...</div>
+</div>
+
+
+<!-- ── LANDING ── -->
+<div id="landing">
+  <div class="landing-badge">
+    <i class="ti ti-cloud-rain"></i>
+    Smart Tourism Analytics · India
+  </div>
+
+  <h1 class="landing-title">
+    Explore India Through<br><span>Rainfall Intelligence</span>
+  </h1>
+
+  <p class="landing-sub">
+    Statistical analysis of rainfall, temperature & humidity data to help you plan the perfect trip anywhere in India.
+  </p>
+
+  <div class="search-box">
+    <input class="search-input" id="city-input" type="text" placeholder="Enter a city — Mumbai, Goa, Shimla…" />
+    <button class="search-btn" onclick="startSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="month-row" id="month-row">
+  </div>
+
+  <div style="margin-top: 1rem; font-size: 12px; color: var(--muted);">or explore a popular city</div>
+  <div class="quick-cities">
+    <div class="city-pill" onclick="quickCity('Mumbai')">🌊 Mumbai</div>
+    <div class="city-pill" onclick="quickCity('Goa')">🏖️ Goa</div>
+    <div class="city-pill" onclick="quickCity('Shimla')">⛰️ Shimla</div>
+    <div class="city-pill" onclick="quickCity('Jaipur')">🏯 Jaipur</div>
+    <div class="city-pill" onclick="quickCity('Chennai')">🌴 Chennai</div>
+    <div class="city-pill" onclick="quickCity('Darjeeling')">☕ Darjeeling</div>
+    <div class="city-pill" onclick="quickCity('Udaipur')">🦚 Udaipur</div>
+    <div class="city-pill" onclick="quickCity('Leh')">🏔️ Leh</div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div id="dashboard">
+
+  <div class="dash-header">
+    <div class="dash-logo">
+      <i class="ti ti-cloud-rain" style="color:var(--accent)"></i>
+      RainSmart India
+    </div>
+    <div class="dash-city-tag">
+      <i class="ti ti-map-pin"></i>
+      <span id="header-city">—</span>
+      <span style="color:var(--muted);font-size:12px" id="header-month">—</span>
+    </div>
+    <button class="back-btn" onclick="goBack()">
+      <i class="ti ti-arrow-left"></i> New Search
+    </button>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- Stats row -->
+    <div class="card card-full">
+      <div class="card-title"><i class="ti ti-chart-dots"></i> Key Climate Metrics</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="s-rain" style="color:#42a5f5">—</div>
+          <div class="stat-label">Avg Rainfall (mm)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="s-temp" style="color:#f59e0b">—</div>
+          <div class="stat-label">Avg Temp (°C)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="s-hum" style="color:#10b981">—</div>
+          <div class="stat-label">Avg Wind Speed (km/h)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="s-days" style="color:#a78bfa">—</div>
+          <div class="stat-label">Rainy Days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Rainfall Bar Chart -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-bar"></i> Monthly Rainfall Pattern</div>
+      <div class="month-tabs" id="chart-month-tabs"></div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="rainfallChart" role="img" aria-label="Monthly rainfall bar chart">Monthly rainfall data for selected city.</canvas>
+      </div>
+    </div>
+
+    <!-- Temp + Humidity Line Chart -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-wave-sine"></i> Temperature & Humidity</div>
+      <div class="chart-wrap" style="height:230px">
+        <canvas id="tempChart" role="img" aria-label="Temperature and humidity line chart">Temperature and humidity trends over 12 months.</canvas>
+      </div>
+    </div>
+
+    <!-- Pie Chart: Weather Distribution -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-pie"></i> Weather Distribution</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="chart-wrap" style="height:200px;width:200px;flex-shrink:0">
+          <canvas id="pieChart" role="img" aria-label="Pie chart of weather conditions">Weather type distribution.</canvas>
+        </div>
+        <div id="pie-legend" style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+
+    <!-- India Heatmap -->
+    <div class="card">
+      <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i class="ti ti-map"></i> Interactive India Heatmap</span>
+        <select id="map-metric-select" onchange="updateDashboardMap()" style="background:var(--card2); border:1px solid var(--border); color:var(--text); padding:4px 8px; border-radius:6px; font-size:11px; outline:none; cursor:pointer;">
+          <option value="rainfall">Rainfall (mm)</option>
+          <option value="temp">Temperature (°C)</option>
+          <option value="humidity">Wind Speed (km/h)</option>
+          <option value="rainyDays">Rainy Days</option>
+        </select>
+      </div>
+      <div id="dashboard-map" style="height: 350px; width: 100%; border-radius: 8px; margin-bottom: 10px; z-index: 1;"></div>
+      <div class="map-legend">
+        <span>Low</span>
+        <div class="legend-bar" id="heatmap-legend-bar" style="background:linear-gradient(to right, #bbdefb, #42a5f5, #1565c0, #0a3d6b, #ef4444);"></div>
+        <span>Extreme</span>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card card-full">
+      <div class="card-title"><i class="ti ti-compass"></i> Places to Visit This Month</div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+let cityData = {};
+
+// State
+let currentCity = null;
+let currentMonth = new Date().getMonth();
+let rainfallChartInst = null;
+let tempChartInst = null;
+let pieChartInst = null;
+
+// ─── LANDING SETUP ─────────────────────────────────
+function setupMonthChips() {
+  const row = document.getElementById('month-row');
+  MONTHS.forEach((m, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'month-chip' + (i === currentMonth ? ' active' : '');
+    chip.textContent = m;
+    chip.onclick = () => {
+      document.querySelectorAll('.month-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentMonth = i;
+    };
+    row.appendChild(chip);
+  });
+}
+
+function quickCity(name) {
+  document.getElementById('city-input').value = name;
+  startSearch();
+}
+
+function startSearch() {
+  const raw = document.getElementById('city-input').value.trim();
+  if (!raw) return;
+  const key = Object.keys(cityData).find(k => k.toLowerCase() === raw.toLowerCase()) || Object.keys(cityData)[0] || 'Mumbai';
+  currentCity = key;
+  showDashboard();
+}
+
+// ─── DASHBOARD ─────────────────────────────────────
+function showDashboard() {
+  const overlay = document.getElementById('loading-overlay');
+  overlay.style.display = 'flex';
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    renderDashboard();
+  }, 1100);
+}
+
+function goBack() {
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+}
+
+function renderDashboard() {
+  const d = cityData[currentCity];
+  const m = currentMonth;
+
+  document.getElementById('header-city').textContent = currentCity + ', ' + d.region;
+  document.getElementById('header-month').textContent = MONTHS[m] + ' · Historical Average';
+
+  // Stats
+  document.getElementById('s-rain').textContent = d.rainfall[m] + 'mm';
+  document.getElementById('s-temp').textContent = d.temp[m] + '°';
+  document.getElementById('s-hum').textContent = d.humidity[m] + ' km/h';
+  document.getElementById('s-days').textContent = d.rainyDays[m];
+
+  renderRainfallChart(d, m);
+  renderTempChart(d);
+  renderPieChart(d, m);
+  updateDashboardMap();
+  renderRecs(d, m);
+  renderMonthTabs(d, m);
+}
+
+function renderMonthTabs(d, m) {
+  const container = document.getElementById('chart-month-tabs');
+  container.innerHTML = '';
+  MONTHS.forEach((mo, i) => {
+    const tab = document.createElement('div');
+    tab.className = 'mtab' + (i === m ? ' active' : '');
+    tab.textContent = mo;
+    tab.onclick = () => {
+      currentMonth = i;
+      document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cd = cityData[currentCity];
+      document.getElementById('s-rain').textContent = cd.rainfall[i] + 'mm';
+      document.getElementById('s-temp').textContent = cd.temp[i] + '°';
+      document.getElementById('s-hum').textContent = cd.humidity[i] + ' km/h';
+      document.getElementById('s-days').textContent = cd.rainyDays[i];
+      renderRecs(cd, i);
+      document.getElementById('header-month').textContent = MONTHS[i] + ' · Historical Average';
+      updateDashboardMap();
+      // Update bar highlight
+      if (rainfallChartInst) {
+        const colors = Array(12).fill('rgba(66,165,245,0.5)');
+        colors[i] = '#42a5f5';
+        rainfallChartInst.data.datasets[0].backgroundColor = colors;
+        rainfallChartInst.update();
+      }
+    };
+    container.appendChild(tab);
+  });
+}
+
+function renderRainfallChart(d, activeMonth) {
+  if (rainfallChartInst) rainfallChartInst.destroy();
+  const bgColors = Array(12).fill('rgba(66,165,245,0.45)');
+  bgColors[activeMonth] = '#42a5f5';
+  rainfallChartInst = new Chart(document.getElementById('rainfallChart'), {
+    type: 'bar',
+    data: {
+      labels: MONTHS,
+      datasets: [{
+        label: 'Rainfall (mm)',
+        data: d.rainfall,
+        backgroundColor: bgColors,
+        borderRadius: 4,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+function renderTempChart(d) {
+  if (tempChartInst) tempChartInst.destroy();
+  tempChartInst = new Chart(document.getElementById('tempChart'), {
+    type: 'line',
+    data: {
+      labels: MONTHS,
+      datasets: [
+        {
+          label: 'Temp °C',
+          data: d.temp,
+          borderColor: '#f59e0b',
+          backgroundColor: 'rgba(245,158,11,0.1)',
+          borderWidth: 2,
+          pointRadius: 3,
+          fill: true,
+          tension: 0.4,
+          yAxisID: 'y1'
+        },
+        {
+          label: 'Wind Speed km/h',
+          data: d.humidity,
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.08)',
+          borderWidth: 2,
+          pointRadius: 3,
+          fill: true,
+          tension: 0.4,
+          yAxisID: 'y2',
+          borderDash: [5,3]
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y1: { type: 'linear', position: 'left', ticks: { color: '#f59e0b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' } },
+        y2: { type: 'linear', position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Custom legend
+}
+
+function renderPieChart(d, m) {
+  if (pieChartInst) pieChartInst.destroy();
+
+  const rain = d.rainfall[m];
+  const total = 300;
+  const heavyRain = Math.min(rain / 2, 120);
+  const lightRain = Math.min(rain / 3, 80);
+  const clear = Math.max(total - heavyRain - lightRain - 30, 20);
+  const cloudy = 30;
+
+  const data = [Math.round(clear), Math.round(lightRain), Math.round(heavyRain), cloudy];
+  const labels = ['Clear / Sunny', 'Light Rain', 'Heavy Rain', 'Overcast'];
+  const colors = ['#f59e0b', '#42a5f5', '#0d47a1', '#7d8590'];
+
+  pieChartInst = new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data,
+        backgroundColor: colors,
+        borderWidth: 0,
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  // Legend
+  const leg = document.getElementById('pie-legend');
+  leg.innerHTML = labels.map((l, i) => `
+    <div style="display:flex;align-items:center;gap:6px">
+      <div style="width:10px;height:10px;border-radius:2px;background:${colors[i]};flex-shrink:0"></div>
+      <span style="font-size:12px;color:var(--muted)">${l}</span>
+      <span style="font-size:12px;font-weight:500;color:var(--text);margin-left:auto">${Math.round(data[i]/total*100)}%</span>
+    </div>
+  `).join('');
+}
+
+let dashboardMap = null;
+let dashboardMarkers = [];
+
+function updateDashboardMap() {
+  if (!dashboardMap) {
+    dashboardMap = L.map('dashboard-map', {zoomControl: false}).setView([22.0, 79.0], 4);
+    L.control.zoom({ position: 'topright' }).addTo(dashboardMap);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 10
+    }).addTo(dashboardMap);
+    
+    // Fix for Leaflet map not sizing properly in a hidden div
+    setTimeout(() => dashboardMap.invalidateSize(), 300);
+  }
+
+  const m = currentMonth;
+  const metric = document.getElementById('map-metric-select').value;
+  
+  let maxVal = 0;
+  Object.values(cityData).forEach(d => {
+    if (d[metric] && d[metric][m] > maxVal) maxVal = d[metric][m];
+  });
+
+  dashboardMarkers.forEach(mk => dashboardMap.removeLayer(mk));
+  dashboardMarkers = [];
+
+  Object.entries(cityData).forEach(([name, d]) => {
+    if (!d.lat || !d.lng) return;
+    const val = d[metric][m];
+    
+    let color = '#bbdefb';
+    let radius = name === currentCity ? 10 : 5; // Highlight active city
+    let zIndexOffset = name === currentCity ? 1000 : 0;
+    
+    const intensity = maxVal > 0 ? val / maxVal : 0;
+    
+    if (metric === 'rainfall') {
+      if (val < 20) { color = '#bbdefb'; if(radius===5) radius=4; }
+      else if (val < 100) { color = '#42a5f5'; if(radius===5) radius=5; }
+      else if (val < 300) { color = '#1565c0'; if(radius===5) radius=6; }
+      else if (val < 600) { color = '#0a3d6b'; if(radius===5) radius=8; }
+      else { color = '#ef4444'; if(radius===5) radius=10; }
+      if (val === 0) { color = 'rgba(255,255,255,0.1)'; if(radius===5) radius=2; }
+    } else if (metric === 'temp') {
+      if (val < 10) { color = '#42a5f5'; }
+      else if (val < 25) { color = '#10b981'; }
+      else if (val < 35) { color = '#f59e0b'; }
+      else { color = '#ef4444'; }
+    } else {
+      if (intensity < 0.2) color = '#bbdefb';
+      else if (intensity < 0.5) color = '#42a5f5';
+      else if (intensity < 0.8) color = '#f59e0b';
+      else color = '#ef4444';
+    }
+
+    const mk = L.circleMarker([d.lat, d.lng], {
+      radius: radius,
+      fillColor: color,
+      color: name === currentCity ? '#fff' : color, // White border for active city
+      weight: name === currentCity ? 2 : 1,
+      opacity: name === currentCity ? 1 : 0.8,
+      fillOpacity: name === currentCity ? 1 : 0.7
+    }).addTo(dashboardMap);
+    
+    if (name === currentCity) mk.bringToFront();
+
+    mk.bindTooltip(`
+      <div style="font-family:'DM Sans'; font-size:13px; text-align:left; min-width:120px;">
+        <strong style="display:block; margin-bottom:4px; font-size:14px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:4px; color:#58a6ff;">${name}</strong>
+        ${metric === 'rainfall' ? `Rainfall: <strong>${d.rainfall[m]}mm</strong>` : 
+          metric === 'temp' ? `Temp: <strong>${d.temp[m]}°C</strong>` : 
+          metric === 'humidity' ? `Wind Speed: <strong>${d.humidity[m]}km/h</strong>` :
+          `Rainy Days: <strong>${d.rainyDays[m]}</strong>`}
+      </div>
+    `, { direction: 'top', className: 'custom-tooltip' });
+
+    mk.on('click', () => {
+      switchCity(name);
+    });
+
+    dashboardMarkers.push(mk);
+  });
+}
+
+function switchCity(name) {
+  currentCity = name;
+  document.getElementById('city-input').value = name;
+  renderDashboard();
+}
+
+function renderRecs(d, m) {
+  const grid = document.getElementById('rec-grid');
+  const monthRecs = d.recs[MONTHS[m]] || d.recs.default;
+
+  grid.innerHTML = monthRecs.map(r => `
+    <div class="rec-card" title="${r.n}">
+      <div class="rec-icon">${r.e}</div>
+      <div class="rec-name">${r.n}</div>
+      <div class="rec-type">${r.t}</div>
+      <span class="rec-badge">${r.badge}</span>
+    </div>
+  `).join('');
+
+  // Pad with generic suggestions if too few
+  if (monthRecs.length < 4) {
+    const extras = [
+      {n:'Local Cuisine Tour',t:'Food',e:'🍽️',badge:'Always Good'},
+      {n:'Sunrise Point',t:'Nature',e:'🌄',badge:'Early Bird'},
+    ];
+    extras.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'rec-card';
+      div.innerHTML = `<div class="rec-icon">${r.e}</div><div class="rec-name">${r.n}</div><div class="rec-type">${r.t}</div><span class="rec-badge">${r.badge}</span>`;
+      grid.appendChild(div);
+    });
+  }
+}
+
+// ─── INIT ──────────────────────────────────────────
+async function initApp() {
+  const overlay = document.getElementById('loading-overlay');
+  overlay.querySelector('.loader-text').textContent = "Loading climate data...";
+  overlay.style.display = 'flex';
+  try {
+    const res = await fetch('processed_city_data.json');
+    cityData = await res.json();
+  } catch (err) {
+    console.error("Failed to load dataset", err);
+  }
+  overlay.style.display = 'none';
+  overlay.querySelector('.loader-text').textContent = "Fetching rainfall analytics...";
+  
+  
+  setupMonthChips();
+  document.getElementById('city-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') startSearch();
+  });
+}
+
+
+initApp();
+</script>
+</body>
+</html>
