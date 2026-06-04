@@ -318,6 +318,74 @@ body {
 
 .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
 
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.analysis-card {
+  background: rgba(28,35,48,0.82);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.analysis-kicker {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.analysis-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.analysis-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.fit-meter {
+  width: 100%;
+  height: 7px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.fit-meter span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--coral), var(--gold), var(--emerald));
+  border-radius: inherit;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -0.45rem;
+  margin-bottom: 1rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .analysis-grid, .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .analysis-grid, .stats-row { grid-template-columns: 1fr; }
+}
+
 /* India SVG map */
 #map-container {
   width: 100%;
@@ -349,7 +417,7 @@ body {
 /* Recommendations */
 .rec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 10px;
 }
 
@@ -383,6 +451,14 @@ body {
   font-size: 11px;
   color: var(--muted);
   margin-bottom: 6px;
+}
+
+.rec-reason {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+  min-height: 30px;
+  margin-bottom: 8px;
 }
 
 .rec-badge {
@@ -577,6 +653,34 @@ body {
       </div>
     </div>
 
+    <!-- Travel Analytics -->
+    <div class="card card-full">
+      <div class="card-title"><i class="ti ti-report-analytics"></i> Travel Readiness Analysis</div>
+      <div class="analysis-grid">
+        <div class="analysis-card">
+          <div class="analysis-kicker">Travel Score</div>
+          <div class="analysis-value" id="a-score">—</div>
+          <div class="analysis-note" id="a-score-note">—</div>
+          <div class="fit-meter"><span id="a-score-meter"></span></div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-kicker">Best Month</div>
+          <div class="analysis-value" id="a-best">—</div>
+          <div class="analysis-note" id="a-best-note">—</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-kicker">Rain Risk</div>
+          <div class="analysis-value" id="a-risk">—</div>
+          <div class="analysis-note" id="a-risk-note">—</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-kicker">Annual Rain</div>
+          <div class="analysis-value" id="a-total-rain">—</div>
+          <div class="analysis-note" id="a-total-rain-note">—</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Monthly Rainfall Bar Chart -->
     <div class="card">
       <div class="card-title"><i class="ti ti-chart-bar"></i> Monthly Rainfall Pattern</div>
@@ -594,6 +698,22 @@ body {
       </div>
     </div>
 
+    <!-- Cumulative Rainfall -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-line"></i> Cumulative Rainfall</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="cumulativeChart" role="img" aria-label="Cumulative rainfall trend">Cumulative rainfall trend.</canvas>
+      </div>
+    </div>
+
+    <!-- Monthly Travel Score -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-gauge"></i> Monthly Travel Score</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="scoreChart" role="img" aria-label="Monthly travel score">Monthly travel score.</canvas>
+      </div>
+    </div>
+
     <!-- Pie Chart: Weather Distribution -->
     <div class="card">
       <div class="card-title"><i class="ti ti-chart-pie"></i> Weather Distribution</div>
@@ -602,6 +722,15 @@ body {
           <canvas id="pieChart" role="img" aria-label="Pie chart of weather conditions">Weather type distribution.</canvas>
         </div>
         <div id="pie-legend" style="flex:1;font-size:12px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+
+    <!-- Seasonal Split -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-layout-dashboard"></i> Seasonal Rain Split</div>
+      <div class="section-subtitle">Rainfall grouped by Indian travel seasons.</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="seasonChart" role="img" aria-label="Seasonal rainfall split">Seasonal rainfall split.</canvas>
       </div>
     </div>
 
@@ -627,6 +756,7 @@ body {
     <!-- Recommendations -->
     <div class="card card-full">
       <div class="card-title"><i class="ti ti-compass"></i> Places to Visit This Month</div>
+      <div class="section-subtitle" id="rec-summary">—</div>
       <div class="rec-grid" id="rec-grid"></div>
     </div>
 
@@ -638,6 +768,7 @@ body {
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 let cityData = {};
+const liveWeatherCache = {};
 
 // State
 let currentCity = null;
@@ -645,6 +776,234 @@ let currentMonth = new Date().getMonth();
 let rainfallChartInst = null;
 let tempChartInst = null;
 let pieChartInst = null;
+let cumulativeChartInst = null;
+let scoreChartInst = null;
+let seasonChartInst = null;
+
+function findCityKey(raw) {
+  const query = raw.trim().toLowerCase();
+  const keys = Object.keys(cityData);
+  const aliases = {
+    goa: 'North Goa',
+    mumbai: 'Mumbai City',
+    delhi: 'New Delhi',
+    bangalore: 'Bengaluru Urban',
+    bengaluru: 'Bengaluru Urban'
+  };
+
+  if (aliases[query] && cityData[aliases[query]]) return aliases[query];
+  return keys.find(k => k.toLowerCase() === query)
+    || keys.find(k => k.toLowerCase().includes(query))
+    || keys[0]
+    || 'Mumbai City';
+}
+
+function toDateString(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function average(values) {
+  const valid = values.filter(v => Number.isFinite(v));
+  if (!valid.length) return 0;
+  return valid.reduce((sum, v) => sum + v, 0) / valid.length;
+}
+
+function buildMonthlyWeather(daily) {
+  const buckets = Array.from({ length: 12 }, () => ({
+    temp: [],
+    wind: [],
+    rainfall: 0,
+    rainyDays: 0
+  }));
+
+  daily.time.forEach((dateText, i) => {
+    const month = new Date(dateText + 'T00:00:00').getMonth();
+    const rain = Number(daily.precipitation_sum?.[i] ?? 0);
+    const temp = Number(daily.temperature_2m_mean?.[i]);
+    const wind = Number(daily.wind_speed_10m_max?.[i]);
+
+    if (Number.isFinite(temp)) buckets[month].temp.push(temp);
+    if (Number.isFinite(wind)) buckets[month].wind.push(wind);
+    if (Number.isFinite(rain)) {
+      buckets[month].rainfall += rain;
+      if (rain >= 1) buckets[month].rainyDays += 1;
+    }
+  });
+
+  return {
+    temp: buckets.map(b => Number(average(b.temp).toFixed(1))),
+    rainfall: buckets.map(b => Number(b.rainfall.toFixed(1))),
+    humidity: buckets.map(b => Number(average(b.wind).toFixed(1))),
+    rainyDays: buckets.map(b => b.rainyDays)
+  };
+}
+
+async function fetchLatestWeather(name) {
+  if (liveWeatherCache[name]) return liveWeatherCache[name];
+
+  const city = cityData[name];
+  if (!city?.lat || !city?.lng) return null;
+
+  const end = new Date();
+  end.setDate(end.getDate() - 2);
+  const start = new Date(end);
+  start.setFullYear(start.getFullYear() - 1);
+  start.setDate(start.getDate() + 1);
+
+  const params = new URLSearchParams({
+    latitude: city.lat,
+    longitude: city.lng,
+    start_date: toDateString(start),
+    end_date: toDateString(end),
+    daily: 'temperature_2m_mean,precipitation_sum,wind_speed_10m_max',
+    timezone: 'auto'
+  });
+
+  const res = await fetch(`https://archive-api.open-meteo.com/v1/archive?${params.toString()}`);
+  if (!res.ok) throw new Error(`Weather API failed: ${res.status}`);
+
+  const payload = await res.json();
+  if (!payload.daily?.time?.length) throw new Error('Weather API returned no daily data');
+
+  const monthly = buildMonthlyWeather(payload.daily);
+  liveWeatherCache[name] = monthly;
+  return monthly;
+}
+
+async function applyLatestWeather(name) {
+  try {
+    const latest = await fetchLatestWeather(name);
+    if (!latest) return false;
+    cityData[name] = {
+      ...cityData[name],
+      ...latest,
+      source: 'Open-Meteo recent history'
+    };
+    return true;
+  } catch (err) {
+    console.warn('Using local fallback climate data', err);
+    return false;
+  }
+}
+
+function sum(values) {
+  return values.reduce((total, value) => total + Number(value || 0), 0);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function travelScore(d, m) {
+  const rain = d.rainfall[m] || 0;
+  const temp = d.temp[m] || 0;
+  const wind = d.humidity[m] || 0;
+  const rainyDays = d.rainyDays[m] || 0;
+
+  const tempScore = clamp(100 - Math.abs(temp - 25) * 7, 0, 100);
+  const rainScore = clamp(100 - rain / 4, 0, 100);
+  const rainyDayScore = clamp(100 - rainyDays * 3.2, 0, 100);
+  const windScore = clamp(100 - Math.max(0, wind - 18) * 4, 55, 100);
+
+  return Math.round(tempScore * 0.4 + rainScore * 0.3 + rainyDayScore * 0.2 + windScore * 0.1);
+}
+
+function scoreLabel(score) {
+  if (score >= 82) return 'Excellent';
+  if (score >= 68) return 'Good';
+  if (score >= 52) return 'Moderate';
+  return 'Challenging';
+}
+
+function riskLabel(rain, rainyDays) {
+  if (rain >= 300 || rainyDays >= 18) return 'High';
+  if (rain >= 120 || rainyDays >= 9) return 'Medium';
+  return 'Low';
+}
+
+function monthlyScores(d) {
+  return MONTHS.map((_, i) => travelScore(d, i));
+}
+
+function bestMonthIndex(d) {
+  const scores = monthlyScores(d);
+  return scores.indexOf(Math.max(...scores));
+}
+
+function cumulative(values) {
+  let running = 0;
+  return values.map(value => {
+    running += Number(value || 0);
+    return Number(running.toFixed(1));
+  });
+}
+
+function seasonalRainfall(d) {
+  const seasons = [
+    { name: 'Winter', months: [0, 1] },
+    { name: 'Summer', months: [2, 3, 4] },
+    { name: 'Monsoon', months: [5, 6, 7, 8] },
+    { name: 'Post Monsoon', months: [9, 10, 11] }
+  ];
+  return seasons.map(season => ({
+    name: season.name,
+    rain: Number(season.months.reduce((total, i) => total + Number(d.rainfall[i] || 0), 0).toFixed(1))
+  }));
+}
+
+function recommendationProfile(d, m) {
+  const rain = d.rainfall[m] || 0;
+  const temp = d.temp[m] || 0;
+  const wind = d.humidity[m] || 0;
+  const rainyDays = d.rainyDays[m] || 0;
+  const score = travelScore(d, m);
+
+  if (rain >= 250 || rainyDays >= 16) {
+    return {
+      title: 'Rain-heavy month: choose indoor, heritage, food, and short scenic windows.',
+      picks: [
+        { n: 'Museum & Heritage Circuit', t: 'Culture', e: '🏛️', badge: 'Rain Safe', reason: 'Works well when showers are frequent and outdoor time is limited.' },
+        { n: 'Local Food Trail', t: 'Food', e: '🍽️', badge: 'All Weather', reason: 'Easy to plan around wet hours and evening breaks.' },
+        { n: 'Waterfall Viewpoint', t: 'Nature', e: '💧', badge: 'Peak Flow', reason: 'Best after rain, but keep the visit short and flexible.' },
+        { n: 'Spa / Wellness Break', t: 'Relax', e: '🧘', badge: 'Slow Day', reason: 'A comfortable backup when rainfall risk stays high.' }
+      ]
+    };
+  }
+
+  if (temp >= 32) {
+    return {
+      title: 'Hot month: plan early starts, shaded attractions, water-side breaks, and indoor afternoons.',
+      picks: [
+        { n: 'Sunrise Walk', t: 'Outdoor', e: '🌅', badge: 'Early', reason: 'Cooler morning window before the heat builds.' },
+        { n: 'Lake / Beach Evening', t: 'Nature', e: '🌊', badge: 'Cooler', reason: 'Better comfort after sunset with lower heat stress.' },
+        { n: 'Air-conditioned Gallery', t: 'Culture', e: '🖼️', badge: 'Midday', reason: 'A practical choice for the hottest hours.' },
+        { n: 'Night Market', t: 'Local', e: '✨', badge: 'Evening', reason: 'More comfortable after temperatures ease.' }
+      ]
+    };
+  }
+
+  if (temp <= 15) {
+    return {
+      title: 'Cool month: sightseeing is comfortable, but keep warm layers for mornings and evenings.',
+      picks: [
+        { n: 'Old Town Walk', t: 'Culture', e: '🚶', badge: 'Comfortable', reason: 'Low heat and low rain usually suit long walks.' },
+        { n: 'Viewpoint Drive', t: 'Scenic', e: '🏔️', badge: 'Clear Air', reason: 'Cooler months often bring better visibility.' },
+        { n: 'Cafe Trail', t: 'Food', e: '☕', badge: 'Cozy', reason: 'Good between outdoor sightseeing windows.' },
+        { n: 'Local Market', t: 'Shopping', e: '🛍️', badge: 'Easy Pace', reason: 'Comfortable for slower browsing and street life.' }
+      ]
+    };
+  }
+
+  return {
+    title: `${scoreLabel(score)} travel conditions: balanced weather for sightseeing, food, and outdoor plans.`,
+    picks: [
+      { n: 'City Highlights Route', t: 'Sightseeing', e: '📍', badge: 'Top Pick', reason: 'Balanced temperature and manageable rain suit a full day route.' },
+      { n: 'Nature Trail', t: 'Outdoor', e: '🌿', badge: wind > 18 ? 'Breezy' : 'Fresh Air', reason: 'Good month for open-air plans with backup timing.' },
+      { n: 'Local Cuisine Tour', t: 'Food', e: '🍽️', badge: 'Reliable', reason: 'Easy to combine with short sightseeing stops.' },
+      { n: 'Sunset Point', t: 'Scenic', e: '🌄', badge: 'Evening', reason: 'A light plan that fits most weather windows.' }
+    ]
+  };
+}
 
 // ─── LANDING SETUP ─────────────────────────────────
 function setupMonthChips() {
@@ -667,24 +1026,25 @@ function quickCity(name) {
   startSearch();
 }
 
-function startSearch() {
+async function startSearch() {
   const raw = document.getElementById('city-input').value.trim();
   if (!raw) return;
-  const key = Object.keys(cityData).find(k => k.toLowerCase() === raw.toLowerCase()) || Object.keys(cityData)[0] || 'Mumbai';
+  const key = findCityKey(raw);
   currentCity = key;
-  showDashboard();
+  await showDashboard();
 }
 
 // ─── DASHBOARD ─────────────────────────────────────
-function showDashboard() {
+async function showDashboard() {
   const overlay = document.getElementById('loading-overlay');
+  overlay.querySelector('.loader-text').textContent = "Fetching latest rainfall and temperature...";
   overlay.style.display = 'flex';
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('landing').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-    renderDashboard();
-  }, 1100);
+  await applyLatestWeather(currentCity);
+  overlay.style.display = 'none';
+  overlay.querySelector('.loader-text').textContent = "Fetching rainfall analytics...";
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  renderDashboard();
 }
 
 function goBack() {
@@ -697,7 +1057,7 @@ function renderDashboard() {
   const m = currentMonth;
 
   document.getElementById('header-city').textContent = currentCity + ', ' + d.region;
-  document.getElementById('header-month').textContent = MONTHS[m] + ' · Historical Average';
+  document.getElementById('header-month').textContent = MONTHS[m] + (d.source ? ' - Latest Weather History' : ' - Historical Average');
 
   // Stats
   document.getElementById('s-rain').textContent = d.rainfall[m] + 'mm';
@@ -707,6 +1067,10 @@ function renderDashboard() {
 
   renderRainfallChart(d, m);
   renderTempChart(d);
+  renderAnalytics(d, m);
+  renderCumulativeChart(d);
+  renderScoreChart(d, m);
+  renderSeasonChart(d);
   renderPieChart(d, m);
   updateDashboardMap();
   renderRecs(d, m);
@@ -729,8 +1093,10 @@ function renderMonthTabs(d, m) {
       document.getElementById('s-temp').textContent = cd.temp[i] + '°';
       document.getElementById('s-hum').textContent = cd.humidity[i] + ' km/h';
       document.getElementById('s-days').textContent = cd.rainyDays[i];
+      renderAnalytics(cd, i);
+      renderScoreChart(cd, i);
       renderRecs(cd, i);
-      document.getElementById('header-month').textContent = MONTHS[i] + ' · Historical Average';
+      document.getElementById('header-month').textContent = MONTHS[i] + (cd.source ? ' - Latest Weather History' : ' - Historical Average');
       updateDashboardMap();
       // Update bar highlight
       if (rainfallChartInst) {
@@ -817,6 +1183,119 @@ function renderTempChart(d) {
   });
 
   // Custom legend
+}
+
+function renderAnalytics(d, m) {
+  const score = travelScore(d, m);
+  const bestIdx = bestMonthIndex(d);
+  const annualRain = sum(d.rainfall);
+  const rain = d.rainfall[m] || 0;
+  const rainyDays = d.rainyDays[m] || 0;
+  const risk = riskLabel(rain, rainyDays);
+
+  document.getElementById('a-score').textContent = `${score}/100`;
+  document.getElementById('a-score-note').textContent = `${scoreLabel(score)} for travel based on rain, temperature, wind, and rainy-day load.`;
+  document.getElementById('a-score-meter').style.width = `${score}%`;
+
+  document.getElementById('a-best').textContent = MONTHS[bestIdx];
+  document.getElementById('a-best-note').textContent = `${monthlyScores(d)[bestIdx]}/100 score with ${d.rainfall[bestIdx]}mm rain and ${d.temp[bestIdx]}°C.`;
+
+  document.getElementById('a-risk').textContent = risk;
+  document.getElementById('a-risk-note').textContent = `${rain}mm rainfall across ${rainyDays} rainy days in ${MONTHS[m]}.`;
+
+  document.getElementById('a-total-rain').textContent = `${Math.round(annualRain)}mm`;
+  document.getElementById('a-total-rain-note').textContent = `Wettest month: ${MONTHS[d.rainfall.indexOf(Math.max(...d.rainfall))]} at ${Math.max(...d.rainfall)}mm.`;
+}
+
+function renderCumulativeChart(d) {
+  if (cumulativeChartInst) cumulativeChartInst.destroy();
+  cumulativeChartInst = new Chart(document.getElementById('cumulativeChart'), {
+    type: 'line',
+    data: {
+      labels: MONTHS,
+      datasets: [{
+        label: 'Cumulative Rainfall',
+        data: cumulative(d.rainfall),
+        borderColor: '#58a6ff',
+        backgroundColor: 'rgba(88,166,255,0.12)',
+        borderWidth: 2,
+        pointRadius: 3,
+        fill: true,
+        tension: 0.32
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+function renderScoreChart(d, activeMonth) {
+  if (scoreChartInst) scoreChartInst.destroy();
+  const scores = monthlyScores(d);
+  const colors = scores.map((score, i) => {
+    if (i === activeMonth) return '#58a6ff';
+    if (score >= 82) return 'rgba(16,185,129,0.72)';
+    if (score >= 68) return 'rgba(245,158,11,0.72)';
+    return 'rgba(239,68,68,0.72)';
+  });
+
+  scoreChartInst = new Chart(document.getElementById('scoreChart'), {
+    type: 'bar',
+    data: {
+      labels: MONTHS,
+      datasets: [{
+        label: 'Travel Score',
+        data: scores,
+        backgroundColor: colors,
+        borderRadius: 4,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { min: 0, max: 100, ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' } }
+      }
+    }
+  });
+}
+
+function renderSeasonChart(d) {
+  if (seasonChartInst) seasonChartInst.destroy();
+  const seasons = seasonalRainfall(d);
+  seasonChartInst = new Chart(document.getElementById('seasonChart'), {
+    type: 'bar',
+    data: {
+      labels: seasons.map(s => s.name),
+      datasets: [{
+        label: 'Rainfall',
+        data: seasons.map(s => s.rain),
+        backgroundColor: ['#42a5f5', '#f59e0b', '#1565c0', '#10b981'],
+        borderRadius: 5,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' }, beginAtZero: true },
+        y: { ticks: { color: '#7d8590', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } }
+      }
+    }
+  });
 }
 
 function renderPieChart(d, m) {
@@ -948,21 +1427,31 @@ function updateDashboardMap() {
   });
 }
 
-function switchCity(name) {
+async function switchCity(name) {
   currentCity = name;
   document.getElementById('city-input').value = name;
+  const overlay = document.getElementById('loading-overlay');
+  overlay.querySelector('.loader-text').textContent = "Fetching latest rainfall and temperature...";
+  overlay.style.display = 'flex';
+  await applyLatestWeather(name);
+  overlay.style.display = 'none';
+  overlay.querySelector('.loader-text').textContent = "Fetching rainfall analytics...";
   renderDashboard();
 }
 
 function renderRecs(d, m) {
   const grid = document.getElementById('rec-grid');
-  const monthRecs = d.recs[MONTHS[m]] || d.recs.default;
+  const profile = recommendationProfile(d, m);
+  const monthRecs = profile.picks;
+
+  document.getElementById('rec-summary').textContent = profile.title;
 
   grid.innerHTML = monthRecs.map(r => `
     <div class="rec-card" title="${r.n}">
       <div class="rec-icon">${r.e}</div>
       <div class="rec-name">${r.n}</div>
       <div class="rec-type">${r.t}</div>
+      <div class="rec-reason">${r.reason}</div>
       <span class="rec-badge">${r.badge}</span>
     </div>
   `).join('');
